@@ -410,6 +410,10 @@ Include:
 - Expected vs actual behavior
 - Error messages/logs
 
+### Security Vulnerabilities
+
+Don't report these in a public issue. Use the repository's **Security** tab and choose **Report a vulnerability**. See [SECURITY.md](../SECURITY.md).
+
 ### Feature Requests
 
 Include:
