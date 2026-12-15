@@ -50,10 +50,26 @@ class ToolCall {
     return ToolCall(
       id: json['id'] as String? ?? 'call_${DateTime.now().millisecondsSinceEpoch}',
       name: json['name'] as String,
-      arguments: json['arguments'] is String
-          ? jsonDecode(json['arguments'] as String) as Map<String, dynamic>
-          : json['arguments'] as Map<String, dynamic>,
+      arguments: _parseArguments(json['arguments']),
     );
+  }
+
+
+  /// Parse tool call arguments, which may arrive as a JSON string
+  /// or as an already-decoded map.
+  static Map<String, dynamic> _parseArguments(dynamic arguments) {
+    if (arguments is String) {
+      try {
+        return jsonDecode(arguments) as Map<String, dynamic>;
+      } on FormatException catch (e) {
+        throw FormatException(
+          'Invalid JSON in tool call arguments: ${e.message}',
+          e.source,
+          e.offset,
+        );
+      }
+    }
+    return arguments as Map<String, dynamic>;
   }
 
   /// Convert to JSON representation.
@@ -264,7 +280,7 @@ class ToolBuilder {
       'type': 'string',
       'description': description,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -274,7 +290,7 @@ class ToolBuilder {
       'type': 'integer',
       'description': description,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -284,7 +300,7 @@ class ToolBuilder {
       'type': 'number',
       'description': description,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -294,7 +310,7 @@ class ToolBuilder {
       'type': 'boolean',
       'description': description,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -306,7 +322,7 @@ class ToolBuilder {
       'description': description,
       'enum': values,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -333,28 +349,28 @@ class JsonSchemaBuilder {
   /// Add a string property.
   JsonSchemaBuilder addString(String name, {bool required = false}) {
     _properties[name] = {'type': 'string'};
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
   /// Add an integer property.
   JsonSchemaBuilder addInteger(String name, {bool required = false}) {
     _properties[name] = {'type': 'integer'};
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
   /// Add a number property.
   JsonSchemaBuilder addNumber(String name, {bool required = false}) {
     _properties[name] = {'type': 'number'};
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
   /// Add a boolean property.
   JsonSchemaBuilder addBoolean(String name, {bool required = false}) {
     _properties[name] = {'type': 'boolean'};
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
@@ -365,7 +381,7 @@ class JsonSchemaBuilder {
       'type': 'array',
       'items': items,
     };
-    if (required) _required.add(name);
+    if (required && !_required.contains(name)) _required.add(name);
     return this;
   }
 
