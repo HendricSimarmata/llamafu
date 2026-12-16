@@ -54,7 +54,6 @@ class ToolCall {
     );
   }
 
-
   /// Parse tool call arguments, which may arrive as a JSON string
   /// or as an already-decoded map.
   static Map<String, dynamic> _parseArguments(dynamic arguments) {
