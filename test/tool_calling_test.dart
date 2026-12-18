@@ -9,8 +9,8 @@ void main() {
           .addInteger('days', 'Forecast days')
           .addNumber('latitude', 'Latitude')
           .addBoolean('detailed', 'Include details')
-          .addEnum('unit', 'Temperature unit', ['celsius', 'fahrenheit'])
-          .build();
+          .addEnum(
+              'unit', 'Temperature unit', ['celsius', 'fahrenheit']).build();
 
       expect(tool.name, equals('get_weather'));
       expect(tool.description, equals('Get the weather for a city'));
@@ -87,8 +87,7 @@ void main() {
           .addInteger('age')
           .addNumber('score')
           .addBoolean('active')
-          .addArray('tags', {'type': 'string'})
-          .build();
+          .addArray('tags', {'type': 'string'}).build();
 
       expect(
         schema,
